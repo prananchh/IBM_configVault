@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourseDeck - Learning Content Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 InfraDeck</h1>
+            <p class="subtitle">Infrastructure Configuration Inventory Management</p>
+        </header>
+
+        <!-- Authentication Section -->
+        <section class="auth-section" id="authSection">
+            <div class="card">
+                <h2>Login</h2>
+                <div id="loginMessage" class="message"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" value="demo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" value="demo" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Main Content Section -->
+        <section class="main-section" id="mainSection" style="display: none;">
+            <div class="user-info">
+                <span id="userDisplay">Not logged in</span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="courses">Environments</button>
+                <button class="tab-btn" data-tab="search">Search Configs</button>
+                <button class="tab-btn" data-tab="api">API Status</button>
+            </div>
+
+            <!-- Environments Tab -->
+            <div class="tab-content active" id="coursesTab">
+                <div class="card">
+                    <h2>Infrastructure Environments</h2>
+                    <button id="refreshCoursesBtn" class="btn btn-primary">Refresh</button>
+                    <div id="coursesList" class="courses-grid"></div>
+                </div>
+            </div>
+
+            <!-- Search Tab -->
+            <div class="tab-content" id="searchTab">
+                <div class="card">
+                    <h2>Search Configurations</h2>
+                    <form id="searchForm">
+                        <div class="form-group">
+                            <input type="text" id="searchQuery" placeholder="Enter search term..." required>
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </form>
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+            </div>
+
+            <!-- API Status Tab -->
+            <div class="tab-content" id="apiTab">
+                <div class="card">
+                    <h2>API Status</h2>
+                    <div class="status-group">
+                        <label>API URL:</label>
+                        <input type="text" id="apiUrl" value="http://localhost:8000">
+                        <button id="testConnectionBtn" class="btn btn-primary">Test Connection</button>
+                    </div>
+                    <div id="apiStatus" class="status-display"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
