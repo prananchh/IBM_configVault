@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: coursedeck-api-service
+  labels:
+    app: coursedeck
+    component: api
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 8000
+    protocol: TCP
+    name: http
+  selector:
+    app: coursedeck
+    component: api
+---
+# Optional: Ingress for external access
+# Uncomment and configure if using an ingress controller
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: coursedeck-ingress
+#   annotations:
+#     kubernetes.io/ingress.class: nginx
+#     cert-manager.io/cluster-issuer: letsencrypt-prod
+# spec:
+#   tls:
+#   - hosts:
+#     - api.coursedeck.example.com
+#     secretName: coursedeck-tls
+#   rules:
+#   - host: api.coursedeck.example.com
+#     http:
+#       paths:
+#       - path: /
+#         pathType: Prefix
+#         backend:
+#           service:
+#             name: coursedeck-api-service
+#             port:
+#               number: 80
+

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coursedeck-config
+  labels:
+    app: coursedeck
+data:
+  # API Configuration
+  COURSEDECK_API_HOST: "0.0.0.0"
+  COURSEDECK_API_PORT: "8000"
+  COURSEDECK_ALGORITHM: "HS256"
+  COURSEDECK_ACCESS_TOKEN_EXPIRE_MINUTES: "30"
+  COURSEDECK_RATE_LIMIT_PER_MINUTE: "60"
+  
+  # Content Configuration
+  COURSEDECK_CONTENT_DIR: "/app/content"
+
