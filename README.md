@@ -79,9 +79,6 @@ The project demonstrates Linux skills by:
 - Web dashboard
 - Linux/Unix tool integration
 
-## License
-
-MIT License
 
 ## Author
 
