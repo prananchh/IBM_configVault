@@ -1,0 +1,40 @@
+[Unit]
+Description=ConfigVault API Service
+Documentation=https://github.com/yourusername/infradeck
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=configvault
+Group=configvault
+WorkingDirectory=/opt/configvault
+Environment="PATH=/opt/configvault/venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="INFRADECK_DB_URL=postgresql://configvault:password@localhost/configvault"
+Environment="INFRADECK_SECRET_KEY=change-me-in-production"
+Environment="INFRADECK_API_HOST=0.0.0.0"
+Environment="INFRADECK_API_PORT=8000"
+
+# ExecStart using Python virtual environment (Linux service management)
+ExecStart=/opt/configvault/venv/bin/uvicorn api.main:app --host 0.0.0.0 --port 8000
+ExecReload=/bin/kill -HUP $MAINPID
+
+# Restart policy (Linux service management)
+Restart=always
+RestartSec=10
+
+# Security hardening (Linux system administration)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/infradeck/data
+
+# Logging (Linux system logging)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=configvault-api
+
+[Install]
+WantedBy=multi-user.target
+

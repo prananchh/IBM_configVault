@@ -1,0 +1,29 @@
+[Unit]
+Description=InfraDeck Configuration Monitor Service
+Documentation=https://github.com/yourusername/infradeck
+After=network.target infradeck-api.service
+Wants=infradeck-api.service
+
+[Service]
+Type=simple
+User=infradeck
+Group=infradeck
+WorkingDirectory=/opt/infradeck
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+
+# Execute shell script (Linux system service)
+ExecStart=/bin/bash /opt/infradeck/scripts/config_monitor.sh
+ExecReload=/bin/kill -HUP $MAINPID
+
+# Restart policy
+Restart=always
+RestartSec=30
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=infradeck-monitor
+
+[Install]
+WantedBy=multi-user.target
+

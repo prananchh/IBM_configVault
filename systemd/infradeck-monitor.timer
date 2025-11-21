@@ -1,0 +1,14 @@
+[Unit]
+Description=InfraDeck Daily Audit Timer
+Documentation=https://github.com/yourusername/infradeck
+Requires=infradeck-monitor.service
+
+[Timer]
+# Run audit daily at 2 AM (Linux systemd timer)
+OnCalendar=daily
+OnCalendar=02:00
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
+
