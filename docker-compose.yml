@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: coursedeck-db
+    environment:
+      POSTGRES_USER: coursedeck
+      POSTGRES_PASSWORD: coursedeck_password
+      POSTGRES_DB: coursedeck
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coursedeck"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: coursedeck-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      COURSEDECK_DB_URL: postgresql://coursedeck:coursedeck_password@db:5432/coursedeck
+      COURSEDECK_SECRET_KEY: change-me-in-production
+      COURSEDECK_API_HOST: 0.0.0.0
+      COURSEDECK_API_PORT: 8000
+      COURSEDECK_ALGORITHM: HS256
+      COURSEDECK_ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      COURSEDECK_RATE_LIMIT_PER_MINUTE: 60
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./content:/app/content:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  postgres_data:
+
